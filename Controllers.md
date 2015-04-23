@@ -4,7 +4,7 @@
 
 ----------
 
-### `KodiCMS\CMS\Http\Controllers\System\Controller`
+#### `KodiCMS\CMS\Http\Controllers\System\Controller`
 
 Базовый контроллер, от которого наследуются все остальные контроллеры
 
@@ -27,7 +27,8 @@
 
 ----------
 
-### `KodiCMS\CMS\Http\Controllers\System\TemplateController`
+
+#### `KodiCMS\CMS\Http\Controllers\System\TemplateController`
 
 #### Параметры
 
@@ -49,7 +50,7 @@
 
 ----------
 
-### `KodiCMS\CMS\Http\Controllers\System\BackendController`
+#### `KodiCMS\CMS\Http\Controllers\System\BackendController`
 
 #### Параметры
 
@@ -63,15 +64,15 @@
 
 ----------
 
-### `KodiCMS\CMS\Http\Controllers\System\FrontendController`
+#### `KodiCMS\CMS\Http\Controllers\System\FrontendController`
 Используется для страниц для которых не нужна авторизация
 
 ----------
 
-### `KodiCMS\CMS\Http\Controllers\System\VirtualMediaLinksController`
+#### `KodiCMS\CMS\Http\Controllers\System\VirtualMediaLinksController`
 Используется для поиска в модулях media файлов в папке `resources` - `'cms/{file}.{ext}'`
 
 ----------
 
-### `KodiCMS\Pages\Http\Controllers\FrontendController`
+#### `KodiCMS\Pages\Http\Controllers\FrontendController`
 Загрузка frontend страниц, если не сработал ни один системный маршрут (route)
