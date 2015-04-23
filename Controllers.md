@@ -2,6 +2,8 @@
 
 В KodiCMS имеется 5 основных контроллера:
 
+----------
+
 ### `KodiCMS\CMS\Http\Controllers\System\Controller`
 
 Базовый контроллер, от которого наследуются все остальные контроллеры
@@ -23,6 +25,8 @@
  * `after()` - запускается непосредственно после вызова экшена (*мигрировал из Kohana*)
  * `smartRedirect()` - умный редирект, который поможет быстро перенаправить пользователя с экшена `getCreate` на `getEdit` или `getIndex` со страницы создания записи, а также в на именованные роуты и экшены.
 
+----------
+
 ### `KodiCMS\CMS\Http\Controllers\System\TemplateController`
 
 #### Параметры
@@ -43,6 +47,8 @@
  * `controllerAction`
  * `currentUser`
 
+----------
+
 ### `KodiCMS\CMS\Http\Controllers\System\BackendController`
 
 #### Параметры
@@ -55,11 +61,17 @@
 
 При загрузке контроллера происходит поиск JS файла контроллера с названием текущего контроллера во всех модулях.
 
+----------
+
 ### `KodiCMS\CMS\Http\Controllers\System\FrontendController`
 Используется для страниц для которых не нужна авторизация
 
+----------
+
 ### `KodiCMS\CMS\Http\Controllers\System\VirtualMediaLinksController`
 Используется для поиска в модулях media файлов в папке `resources` - `'cms/{file}.{ext}'`
+
+----------
 
 ### `KodiCMS\Pages\Http\Controllers\FrontendController`
 Загрузка frontend страниц, если не сработал ни один системный маршрут (route)
