@@ -1,0 +1,30 @@
+# Модули
+
+Структура модуля аналогична структуре той, что в папке `app/`. Список подключаемых модулей CMS указывается в `config/cms.php`, модули загружаются в том порядке, в котором указаны. Если в конфиге указать модуль как
+<pre>
+'modules' => [..., 'moduleName' => '...']
+</pre>
+то ключ будет использоваться в качестве имени, а значение в качестве пути до модуля.
+
+----------
+
+
+Процесс загрузки приложения выглядит следующим образом:
+
+ 1. Запуск `KodiCMS\CMS\Providers\ModuleServiceProvider` и инициализация загрузчика модулей
+ 2. `KodiCMS\CMS\Providers\RouteServiceProvider` - подключение маршрутов во всех модулях, обернутых в `namespace` текущего модуля `KodiCMS\ModuleName`
+ 3. `KodiCMS\CMS\Providers\EventServiceProvider`
+ 4. `KodiCMS\CMS\Providers\BusServiceProvider`
+ 5. `KodiCMS\CMS\Providers\ConfigServiceProvider` - загрузка конфига из БД
+ 6. `KodiCMS\CMS\Providers\AppServiceProvider` - производит запуск в каждом модуле `KodiCMS\ModuleName\Providers\ModuleServiceProvider`
+
+
+----------
+
+### Инициализация загрузчика модулей
+
+Загрузчик производит поиск в каждом модуле файла `ModuleContainer.php` наследованного от `KodiCMS\CMS\Loader\ModuleContainer` и при его наличии подключает его, в случае отсутствия используется `KodiCMS\CMS\Loader\ModuleContainer.php`. 
+
+`ModuleContainer` содержит основные методы, которые вызываются в каждом модуле во время запуска приложения.
+
+Для каждого модуля устанавливаются из названия модуля приведенного к нижнему регистру неймспейсы для `view` и `translator`, т.е. для использования view шаблона находящегося внутри модуля его необходимо вызвать `view(modulename::...)` или `trans(modulename::...)`
