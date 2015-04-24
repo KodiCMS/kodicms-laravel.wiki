@@ -93,7 +93,7 @@
 
 ----------
 
-**Пример контроллера:**
+**Пример контроллера с возвращением данных**
 
 <pre>
 use KodiCMS\API\Http\Controllers\System\Controller;
@@ -106,6 +106,41 @@ class PageController extends Controller
 		...
 
 		$this->setContent(view('pages::pages.children'));
+	}
+}
+</pre>
+
+**Пример контроллера с возвратом данных в произвольной форме**
+<pre>
+use KodiCMS\API\Http\Controllers\System\Controller;
+class MessageController extends Controller
+{
+	public function sendMessage()
+	{
+		$message = $this->getRequiredParameter('message');
+		
+		...
+
+		$this->testParam = '...';
+		// или
+		$this->jsonResponse['testParam'] = '...';
+	}
+}
+</pre>
+
+
+**Пример контроллера с редиректом**
+<pre>
+use KodiCMS\API\Http\Controllers\System\Controller;
+class MessageController extends Controller
+{
+	public function sendMessage()
+	{
+		$message = $this->getRequiredParameter('message');
+		
+		...
+
+		return redirect('...');
 	}
 }
 </pre>
