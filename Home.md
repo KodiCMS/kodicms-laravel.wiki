@@ -1,1 +1,1 @@
-Welcome to the kodicms-laravel wiki!
+## Добро пожаловать в wiki по проекту KodiCMS!
