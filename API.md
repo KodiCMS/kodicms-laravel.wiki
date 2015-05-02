@@ -20,18 +20,20 @@
  * `120` - ошибка валидации
  * `130` - неизвестная ошибка
  * `140` - ошибка токена
+ * `150` - Попытка в модели установить значение защищенного поля
  * `220` - ошибка доступа
+ * `403` - Неавторизован
  * `404` - страница не найдена
 
 **Тип ответа**
 
  * `error` - ошибка
- * `response` - ответ
+ * `content` - ответ
  * `redirect` - редирект
 
 **Форматы ответа**
 <pre>
-//200
+// 200
 {
 	code: 200,
 	content: '....',
@@ -39,7 +41,7 @@
 	method: '...'
 }
 
-//200
+// 200/Redirect
 {
 	code: 200,
 	targetUrl: '....',
@@ -48,25 +50,25 @@
 	method: '...'
 }
 
-//120
-{
-	code: 120,
-	type: 'error',
-	errors: {...}, // текст ошибок
-	failed_rules: {...}
-	...
-}
-
-//110
+// 110
 {
 	code: 110,
 	type: 'error',
-	fields: {...}, // поля, которые не были переданы
+	failed_rules: {...}, // поля, которые не прошли валидацию с текстом ошибки
 	message: ... // текст ошибки
 	...
 }
 
-//Другие ошибки
+// 120
+{
+	code: 120,
+	type: 'error',
+	errors: {...}, // текст ошибок
+	failed_rules: {...} поля, которые не прошли валидацию с текстом ошибки
+	...
+}
+
+// Другие ошибки
 {
 	type: 'error',
 	message: ... // текст ошибки
@@ -78,8 +80,8 @@
 
 ### Полезные методы
 
- * `getParameter($key, $default = NULL, $isRequired = FALSE)` - получение параметра переданного в запросе
- * `getRequiredParameter($key)` - получение обязательного параметра, если параметр не передан - ошибка 110
+ * `getParameter($key, $default = NULL, $isRequired = false)` - получение параметра переданного в запросе
+ * `getRequiredParameter($key, $rules = true)` - получение обязательного параметра, Вторым параметром можно указать правила валидации (`true == 'required'`), выбрасывает ошибку 110
  * `setMessage($message)` - передача сообщения в ответ
  * `setErrors(array $errors)` - передача ошибок в ответ
  * `setContent($data)` - передача данных в ответ. Если передается `view`, то он будет преобразован в HTML
@@ -141,6 +143,66 @@ class MessageController extends Controller
 		...
 
 		return redirect('...');
+	}
+}
+</pre>
+
+----------
+
+### Исключения
+
+API модуль имеет свой класс исключений `KodiCMS\API\Exceptions\Exception` от которого лучше всего наследовать исключения, которые используются в API контроллерах. Данный класс содержит метод `responseArray`, в котором содержится список параметров, которые попадут в `Response`
+
+<pre>
+/**
+ * @var int
+ */
+protected $code = Response::ERROR_UNKNOWN;
+
+public function responseArray()
+{
+	return [
+		'code' => $this->getCode(),
+		'type' => Response::TYPE_ERROR,
+		'message' => $this->getMessage(),
+	];
+}
+</pre>
+
+Пример кастомного класса исключений:
+
+<pre>
+
+use KodiCMS\API\Exceptions\Exception;
+use KodiCMS\API\Exceptions\Response;
+
+class ValidationException extends Exception
+{
+	/**
+	 * @var int
+	 */
+	protected $code = Response::ERROR_VALIDATION;
+
+	public function getFailedRules()
+	{
+		...
+	}
+
+	public function getErrorMessages()
+	{
+		...
+	}
+
+	/**
+	 * @return array
+	 */
+	public function responseArray()
+	{
+		$data = parent::responseArray();
+		$data['failed_rules'] = $this->getFailedRules();
+		$data['errors'] = $this->getErrorMessages();
+	
+		return $data;
 	}
 }
 </pre>
