@@ -1,10 +1,62 @@
 # Модули
+----------
 
+### Структура модуля
 Структура модуля аналогична структуре той, что в папке `app/`. Список подключаемых модулей CMS указывается в `config/cms.php`, модули загружаются в том порядке, в котором указаны. Если в конфиге указать модуль как
 <pre>
 'modules' => [..., 'moduleName' => '...']
 </pre>
 то ключ будет использоваться в качестве имени, а значение в качестве пути до модуля.
+
+ * `config` - конфиги приложения, могут быть перезаписаны из папки `/config/`
+  * `permissions.php` - Служит для указания списка прав
+  * `sitemap.php` - Служит для указания страниц для меню админ панели
+  * `behaviors.php`
+ * `Console`
+  * `Commands` - расположение файлов консольных компанды
+ * `database`
+  * `migrations` - файлы миграции, будут запущены по команде `cms:modules:migrate`
+  * `seeds`
+   * `DatabaseSeeder.php` - если существует, то будет запущен по команде `cms:modules:seed`
+ * `Helpers` - вспомогательные классы модуля
+ * `Http`
+  * `Controllers` - контроллеры модуля
+  * `Middleware`
+  * `routes.php` - роуты текущего модуля, оборачиваются в неймспейс `KodiCMS\{module}`
+ * `Observers` - Наблюдатели для моделей Eloquent
+ * `Providers`
+  * `ModuleServiceProvider.php` - Сервис провайдер (наследуемый от `KodiCMS\CMS\Providers\ServiceProvider`), если есть, будет запущен в момент инициализации приложения
+ * `resources`
+  * `js` - JavaScript файлы, в этой папке происходит поиск js файлов по виртуальным путям `/backend/cms/js/{script.js}`
+  * `lang` - Файлы переводов для модуля, доступны по ключу названия модуля приведенного в нижний регистр `trans('{module}::file.key')`
+  * `views` - Шаблоны модуля, доступны по ключу названия модуля приведенного в нижний регистр `view('{module}::template')`
+  * `packages.php` - В данном файле можно подключать свои Assets (Media) пакеты
+ * `Services` - Сервисные контейнеры
+ * `ModuleContainer.php` - Если данный файл существует, то он будет подключен как системный файл модуля, в котором указаны относительыне пути и действия в момент инициализации. Необходимо наследовать от `KodiCMS\CMS\Loader\ModuleContainer`
+
+----------
+
+### Состав модулей
+ * CMS
+  1. Dashboard
+ * Pages
+  1. Page
+  2. Layout
+  3. PagePart
+ * Users
+  1. User
+  2. Role
+  3. Permission
+ * Widgets
+  1. Widget
+  2. Blocks
+  3. Snippet
+ * Filemanager
+  1. elFinder
+ * Email
+  1. Email
+  2. Email Templates
+  3. Email Types
 
 ----------
 
