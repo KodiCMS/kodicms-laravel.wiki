@@ -19,7 +19,6 @@
  * `view.page.create`
  
 ### pages/edit
- * `view.page.edit.before [KodiCMS\Pages\Model\Page $page]`
  * `view.page.edit [KodiCMS\Pages\Model\Page $page]`
 
 ### backend/navbar
