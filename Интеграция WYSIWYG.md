@@ -65,7 +65,6 @@ Javascript файл можно размещать в любом модуле с�
 `modulename/resources/packages.php`
 <pre>
 use KodiCMS\CMS\Assets\Package;
-use WYSIWYG;
 
 Package::add('ckeditor')
 	->js('ckeditor-library', resources_url() . '/libs/ckeditor/ckeditor.js', 'jquery')
