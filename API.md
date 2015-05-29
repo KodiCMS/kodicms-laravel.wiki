@@ -105,7 +105,12 @@
 ## Роутер
 Для модуля API создан фассад `RouteAPI` который используется для добавления API роутов, который автоматически добавляет к новому маршруту возможность указания типа ответа `json`, `xml`, `yaml`. 
 
-Т.е. к api можно обратиться так `site.com/api.refresh.key` => `json`, `site.com/api.refresh.key.json` => `json`, `site.com/api.refresh.key.xml` => `xml`, `site.com/api.refresh.key.yaml` => `yaml`
+**API запрос можно выполнить следующим образом:**
+
+- *site.com/api.refresh.key* => `json`, 
+- *site.com/api.refresh.key.json* => `json`, 
+- *site.com/api.refresh.key.xml* => `xml`, 
+- *site.com/api.refresh.key.yaml* => `yaml`
 
 **Пример**
 <pre>
@@ -197,7 +202,7 @@ public function responseArray()
 <pre>
 
 use KodiCMS\API\Exceptions\Exception;
-use KodiCMS\API\Exceptions\Response;
+use KodiCMS\API\Http\Response;
 
 class ValidationException extends Exception
 {
