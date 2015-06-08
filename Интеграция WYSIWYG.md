@@ -107,7 +107,7 @@ $html = WYSIWYG::applyFilter('ckeditor', ....);
 	
 		public function getEdit($id)
 		{
-			WYSIWYG::loadAll(self::TYPE_HTML);
+			WYSIWYG::loadDefaultHTMLEditor();
 		
 			...
 		
@@ -118,7 +118,10 @@ $html = WYSIWYG::applyFilter('ckeditor', ....);
 
 ##### Шаблон
 
+	<textarea id="textareaId"></textarea>
+
 	@section('scripts')
+		@parent
 	<script>
 	$(function() {
 		// Если необходима передача параметров в редактор
@@ -128,3 +131,35 @@ $html = WYSIWYG::applyFilter('ckeditor', ....);
 	});
 	</script>
 	@stop
+
+Каждая страница админ панели содержит JavaScript переменные, которые помогут получить идентификатор редактора по умолчанию:
+
+- `DEFAULT_HTML_EDITOR` - Редактор текста по умолчанию
+- `DEFAULT_CODE_EDITOR` - Редактор кода по умолчанию
+
+Пример использования
+<pre>
+CMS.filters.switchOn('textareaId', DEFAULT_HTML_EDITOR, params);
+</pre>
+
+
+
+### Методы класса WYSIWYG
+
+- `getDefaultHTMLEditorId()` - идентификатор редактора текста по умолчанию
+- `isExists($editorId)` - Проверка редактора на существование
+- `isLoaded($editorId)` - Проверка подключен ли редактор на страницу
+- `getUsed()` - Список используемых редакторов на странице
+- `getAvailable()` - Получения списка доступных редакторов в системе
+- `getAvailableByType($type)` - Получения списка доступных редакторов определенного типа
+- `getEditor($editorId)` - Получение объекта редактора (`KodiCMS\CMS\Contracts\WysiwygEditorInterface`)
+- `loadAllEditors()` -  Загрузить в шаблон все редакторы
+- `loadCodeEditors()` - Загрузить в шаблон редакторы кода
+- `loadHTMLEditors()` - Загрузить в шаблон редакторы текса
+- `loadDefaultHTMLEditor()` - Загрузить в шаблон редактор текста по умолчанию
+- `loadDefaultCodeEditor()` - Загрузить в шаблон редактор кода по умолчанию
+- `loadDefaultEditors()` - Загрузить в шаблон редакторы по умолчанию
+- `loadEditor($editorId)` - Загрузить редактор в шаблон по идентификатору
+- `applyFilter($editorId, $text)` - Применить фильтр используемый редактором к тексту
+- `htmlSelect($type = null)` - Получение списка редакторов для выпадающего списка
+- `usedHtmlSelect()` - Получение списка редакторов для выпадающего списка подключенных в шаблон
