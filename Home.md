@@ -58,7 +58,12 @@ password: **password**
 
 	public function register()
 	{
-		$this->registerConsoleCommand('module.seed', '\KodiCMS\Installer\Console\Commands\ModuleSeed');
+            $this->registerConsoleCommand(\KodiCMS\Installer\Console\Commands\ModuleSeed::class);
+
+            $this->registerConsoleCommand([
+                \KodiCMS\Installer\Console\Commands\ModuleSeed::class,
+                \KodiCMS\Installer\Console\Commands\ModuleMigrate::class
+            ]);
 	}
 
 ### Отдельное спасибо команде JetBrains за бесплатно предоставленый ключ для PHPStorm
